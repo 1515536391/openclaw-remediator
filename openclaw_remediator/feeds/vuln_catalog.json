@@ -1,0 +1,36 @@
+{
+  "generated_at": "2026-03-17T00:00:00Z",
+  "note": "Prototype seed catalog. References and affected ranges are placeholders for flow validation and must be replaced with real official/NVD-backed data before production use.",
+  "rules": [
+    {
+      "id": "VER001",
+      "type": "version",
+      "title": "OpenClaw vulnerable to advisory OC-2025-0001",
+      "severity": "critical",
+      "description": "Seed advisory rule for remediation planning.",
+      "references": [
+        "https://security.openclaw.example/advisories/OC-2025-0001",
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-0001"
+      ],
+      "remediation": "Upgrade OpenClaw to 1.8.3 or later.",
+      "temporary_mitigation": "Disable high-risk plugins and bind gateway to loopback until upgrade is complete.",
+      "affected_range": ">=1.7.0,<1.8.3",
+      "fixed_version": "1.8.3"
+    },
+    {
+      "id": "VER002",
+      "type": "version",
+      "title": "OpenClaw vulnerable to advisory OC-2025-0002",
+      "severity": "high",
+      "description": "Seed advisory rule for remediation planning.",
+      "references": [
+        "https://security.openclaw.example/advisories/OC-2025-0002",
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-0002"
+      ],
+      "remediation": "Upgrade OpenClaw to 1.9.1 or later.",
+      "temporary_mitigation": "Restrict subagent execution and disable exposed shell plugins.",
+      "affected_range": ">=1.8.0,<1.9.1",
+      "fixed_version": "1.9.1"
+    }
+  ]
+}

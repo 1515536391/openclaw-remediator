@@ -1,0 +1,46 @@
+{
+  "context": {
+    "target_path": "/example/openclaw",
+    "install_type": "npm",
+    "install_evidence": [
+      "package.json references openclaw",
+      "package-lock.json present"
+    ],
+    "openclaw_version": "1.8.0",
+    "node_version": "20.10.0",
+    "config_path": "/example/openclaw/openclaw.yaml",
+    "config_format": "yaml",
+    "config": {},
+    "plugins": [],
+    "sensitive_files": [],
+    "permission_modes": {},
+    "compose_path": null,
+    "compose_data": {},
+    "bound_addresses": [
+      "0.0.0.0"
+    ],
+    "timestamps": {}
+  },
+  "findings": [
+    {
+      "finding_id": "CFG001-finding",
+      "rule_id": "CFG001",
+      "title": "Gateway bind is not loopback-only",
+      "severity": "high",
+      "category": "config",
+      "message": "gateway.bind is set to 0.0.0.0",
+      "evidence": {
+        "current": "0.0.0.0",
+        "expected": "127.0.0.1"
+      },
+      "references": [
+        "https://docs.openclaw.example/security/network-binding"
+      ],
+      "remediation": "Set gateway.bind to 127.0.0.1.",
+      "temporary_mitigation": "Restrict ingress at the host firewall until the config is updated.",
+      "fixable": true,
+      "safe_to_apply": true,
+      "requires_restart": true
+    }
+  ]
+}
